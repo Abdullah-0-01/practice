@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 240 10% 3.9%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 3.9%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 3.9%;
+
+  /* 🔥 Red Dominant Theme */
+  --primary: 0 72% 50%; /* Pure Red */
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 10 85% 55%; /* Reddish-Orange */
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 0 40% 90%;
+  --muted-foreground: 0 40% 30%;
+
+  --accent: 5 90% 60%; /* Soft Red Accent */
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 0 0% 85%;
+  --input: 0 0% 85%;
+  --ring: 0 72% 50%;
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+
+  /* 🔥 Dark Mode Red */
+  --primary: 0 72% 50%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 10 85% 55%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 0 40% 20%;
+  --muted-foreground: 0 30% 70%;
+
+  --accent: 5 90% 60%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 85.7% 97.3%;
+
+  --border: 0 40% 20%;
+  --input: 0 40% 20%;
+  --ring: 0 72% 50%;
+}

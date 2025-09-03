@@ -1,0 +1,148 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  /* Updated color tokens to use exact hex colors: #fcba04, #a50104, #590000, #4f3f3f */
+  --background: #fefefe; /* Clean white background */
+  --foreground: #4f3f3f; /* Dark gray for text */
+  --card: #fcfcfc; /* Light background for cards */
+  --card-foreground: #4f3f3f; /* Dark gray text for cards */
+  --popover: #fefefe; /* Clean white background for popovers */
+  --popover-foreground: #4f3f3f; /* Dark gray text for popovers */
+  --primary: #a50104; /* Deep red primary color */
+  --primary-foreground: #fcba04; /* Golden text on primary */
+  --secondary: #fcba04; /* Golden yellow secondary */
+  --secondary-foreground: #590000; /* Dark maroon text on secondary */
+  --muted: #f8f8f8; /* Light gray for muted elements */
+  --muted-foreground: #4f3f3f; /* Dark gray for muted text */
+  --accent: #590000; /* Dark maroon accent */
+  --accent-foreground: #fcba04; /* Golden text on accents */
+  --destructive: #a50104; /* Red for errors */
+  --destructive-foreground: #fcba04; /* Golden text on destructive */
+  --border: #e5e5e5; /* Light gray borders */
+  --input: #fcfcfc; /* Light background for inputs */
+  --ring: #fcba04; /* Golden focus ring */
+  --chart-1: #fcba04; /* Chart colors using the new palette */
+  --chart-2: #a50104;
+  --chart-3: #590000;
+  --chart-4: #4f3f3f;
+  --chart-5: #fcba04;
+  --radius: 0.5rem; /* Rounded corners */
+  --sidebar: #fcfcfc; /* Light sidebar */
+  --sidebar-foreground: #4f3f3f; /* Dark gray text for sidebar */
+  --sidebar-primary: #a50104; /* Red primary color for sidebar */
+  --sidebar-primary-foreground: #fcba04; /* Golden text on sidebar primary */
+  --sidebar-accent: #fcba04; /* Golden accent for sidebar */
+  --sidebar-accent-foreground: #590000; /* Dark maroon text on sidebar accent */
+  --sidebar-border: #e5e5e5; /* Light gray borders for sidebar */
+  --sidebar-ring: #fcba04; /* Golden focus ring for sidebar */
+}
+
+.dark {
+  /* Updated dark mode colors using the new hex color palette */
+  --background: #1a1a1a; /* Dark background */
+  --foreground: #fcba04; /* Golden text */
+  --card: #2a2a2a; /* Dark card background */
+  --card-foreground: #fcba04; /* Golden text on cards */
+  --popover: #1a1a1a; /* Dark popover background */
+  --popover-foreground: #fcba04; /* Golden text on popovers */
+  --primary: #a50104; /* Red primary for dark mode */
+  --primary-foreground: #fcba04; /* Golden text on primary */
+  --secondary: #fcba04; /* Golden secondary for dark mode */
+  --secondary-foreground: #590000; /* Dark maroon text on secondary */
+  --muted: #2a2a2a; /* Dark muted background */
+  --muted-foreground: #fcba04; /* Golden muted text */
+  --accent: #590000; /* Dark maroon accent */
+  --accent-foreground: #fcba04; /* Golden text on accent */
+  --destructive: #a50104; /* Red for errors */
+  --destructive-foreground: #fcba04; /* Golden text on destructive */
+  --border: #4f3f3f; /* Dark gray borders */
+  --input: #2a2a2a; /* Dark input background */
+  --ring: #fcba04; /* Golden focus ring */
+  --chart-1: #fcba04; /* Adjusted chart colors for dark mode */
+  --chart-2: #a50104;
+  --chart-3: #590000;
+  --chart-4: #4f3f3f;
+  --chart-5: #fcba04;
+  --sidebar: #2a2a2a; /* Dark sidebar */
+  --sidebar-foreground: #fcba04; /* Golden sidebar text */
+  --sidebar-primary: #a50104; /* Red primary sidebar color */
+  --sidebar-primary-foreground: #fcba04; /* Golden text on sidebar primary */
+  --sidebar-accent: #fcba04; /* Golden sidebar accent */
+  --sidebar-accent-foreground: #590000; /* Dark maroon text on sidebar accent */
+  --sidebar-border: #4f3f3f; /* Dark gray sidebar borders */
+  --sidebar-ring: #fcba04; /* Golden sidebar focus ring */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Added mobile-specific optimizations and performance improvements */
+
+  /* Optimize scrolling performance on mobile */
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Improve touch interactions */
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"] {
+    touch-action: manipulation;
+  }
+
+  /* Optimize animations for mobile */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Improve text rendering */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Optimize images */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Improve focus visibility for accessibility */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Line clamping utility */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Optimize for mobile viewport */
+  @supports (height: 100dvh) {
+    .min-h-screen {
+      min-height: 100dvh;
+    }
+  }
+}
